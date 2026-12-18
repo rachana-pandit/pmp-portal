@@ -208,11 +208,36 @@ mark.uhl{background:light-dark(#ffe9a8,#7a5c12);color:inherit;border-radius:3px;
 mark.uhl:hover{background:light-dark(#ffd166,#9c7616);text-decoration:line-through;text-decoration-color:rgba(160,80,80,.7)}
 .hlbtn{position:fixed;z-index:9999;background:#1a1a1a;color:#fff;border:1px solid #000;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .hlbtn:hover{background:#333}
-.hlbtn{display:flex;gap:4px;align-items:center;padding:5px 7px}
+.hlbtn{display:flex;gap:5px;align-items:center;padding:5px 8px}
+.hlbtn[hidden]{display:none}
+.dsplit{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start}
+#dNav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow:auto}
+.navitem{text-align:left;background:transparent;border:1px solid transparent;border-radius:9px;padding:9px 11px;font:600 14px/1.35 inherit;color:var(--mute);cursor:pointer}
+.navitem:hover{background:var(--card);color:var(--ink)}
+
+.navsub{text-align:left;background:transparent;border:0;border-left:3px solid #e5484d;border-radius:0;margin:2px 0 2px 12px;padding:6px 10px;font:600 13px/1.3 inherit;color:#e5484d;opacity:.85;cursor:pointer}
+.navsub:hover{opacity:1;background:var(--card)}
+.navitem.on{background:var(--card);color:var(--ink);border-color:var(--line)}
+.lsnTitle{font-size:clamp(20px,2.6vw,27px);margin:0 0 6px}
+
+.navtog{display:inline-block;margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:600 14px/1 inherit;color:var(--ink);cursor:pointer}
+.dsplit.navoff{grid-template-columns:1fr}
+@media(max-width:820px){.navtog{display:inline-block}}
+@media(max-width:820px){.dsplit{grid-template-columns:1fr;gap:14px}#dNav{position:static;max-height:none;flex-direction:row;flex-wrap:wrap;overflow:visible}.navitem{font-size:13px;padding:7px 10px}}
+
+.subsec{border:1px solid var(--line);border-left:4px solid #e5484d;border-radius:10px;margin:14px 0;background:var(--card)}
+.subsec>summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:17px;list-style:none;color:#e5484d}
+.subsec>summary::-webkit-details-marker{display:none}
+.subsec>summary::before{content:"\25b8";display:inline-block;margin-right:8px;transition:transform .15s}
+.subsec[open]>summary::before{transform:rotate(90deg)}
+.subbody{padding:0 14px 12px}
+.subbody .secblk:first-child h3{display:none}
+
+.hlbtn .hldot{flex:0 0 auto;align-self:center}
 .hlbtn button{background:transparent;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:13px;font-weight:600;cursor:pointer}
 .hlbtn button:hover{background:#3a3a3a}
 .hlsep{width:1px;height:16px;background:#555}
-.hldot{width:17px;height:17px;border-radius:50%;padding:0!important;border:1px solid rgba(255,255,255,.35)!important}
+.hldot{width:18px;height:18px;min-width:18px;min-height:18px;border-radius:50%;padding:0!important;border:1px solid rgba(255,255,255,.35)!important}
 .hlnone{background:transparent;position:relative}
 .hlnone::after{content:"";position:absolute;inset:3px;border-top:2px solid #bbb;transform:rotate(-45deg)}
 #dContent img.userimg{max-width:100%;height:auto;display:block;margin:10px 0;border-radius:8px;border:1px solid var(--line)}
@@ -585,6 +610,62 @@ document.addEventListener("click",e=>{
   const cur=st.hSize||21;
   st.hSize=Math.max(14,Math.min(36,cur+(b.dataset.hs==="+"?2:-2)));
   applyHSize();noteSave();});
+let curLesson=0;
+function lessonList(f){const out=[];f.sections.forEach((s,k)=>{if(s.grp)out.push([s,k])});return out}
+function buildLessonView(f){
+  const ls=lessonList(f);
+  if(!ls.length)return applyOrder(f.sections.map((s,k)=>[s,k])).map(x=>blkHtml(x[0],x[1])).join("");
+  const li=Math.max(0,Math.min(curLesson,ls.length-1));
+  const start=ls[li][1],end=(li+1<ls.length)?ls[li+1][1]:f.sections.length,head=ls[li][0];
+  let html=`<h2 class="lsnTitle">${esc(head.h)}</h2>`+(head.body?`<p class="body">${esc(head.body)}</p>`:"");
+  const buf=[];for(let i=start+1;i<end;i++)buf.push([f.sections[i],i]);
+  return html+applyOrder(buf).map(x=>blkHtml(x[0],x[1])).join("");}
+function navOpen(){return st.navOpen===undefined?(window.innerWidth>820):!!st.navOpen}
+function applyNav(){
+  const n=$("dNav"),sp=$("dSplit"),t=$("navTog");if(!sp)return;
+  const on=navOpen();
+  if(n)n.hidden=!on;
+  sp.classList.toggle("navoff",!on);
+  if(t)t.textContent=(on?"\u2715 Hide lessons":"\u2630 Lessons");}
+document.addEventListener("click",e=>{
+  if(!(e.target&&e.target.closest&&e.target.closest("#navTog")))return;
+  st.navOpen=!navOpen();applyNav();noteSave();});
+function renderNav(f){
+  const nav=$("dNav");if(!nav)return;
+  const ls=lessonList(f);
+  if(!ls.length){nav.innerHTML="";nav.hidden=true;return}
+  nav.hidden=false;
+  const subs=[...document.querySelectorAll("#dContent .subsec>summary")].map(s=>(s.textContent||"").trim());
+  nav.innerHTML=ls.map((x,i)=>{
+    let h=`<button class="navitem${i===curLesson?" on":""}" data-lsn="${i}">${esc(x[0].h)}</button>`;
+    if(i===curLesson&&subs.length)h+=subs.map((t,j)=>`<button class="navsub" data-sub="${j}">${esc(t)}</button>`).join("");
+    return h}).join("");}
+document.addEventListener("click",e=>{
+  if(!curDoc)return;
+  const sb=e.target&&e.target.closest&&e.target.closest("[data-sub]");
+  if(sb){const d=document.querySelectorAll("#dContent .subsec")[+sb.dataset.sub];
+    if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}return}
+  const b=e.target&&e.target.closest&&e.target.closest("[data-lsn]");if(!b)return;
+  curLesson=+b.dataset.lsn;paintDoc();renderNav(curDoc);
+  const c=$("dContent");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});});
+function nestRed(root){
+  const cts=[...root.querySelectorAll(".lessonbody")];
+  if(!cts.length)cts.push(root);
+  cts.forEach(ct=>{
+    const kids=[...ct.children];let body=null;
+    kids.forEach(k=>{
+      if(!k.classList||!k.classList.contains("secblk")){body=null;return}
+      const h=k.querySelector("h3");
+      const red=h&&h.querySelector('span[style*="e5484d"],span[style*="E5484D"]');
+      if(red){
+        const d=document.createElement("details");d.className="subsec";
+        const sm=document.createElement("summary");sm.textContent=(h.textContent||"").trim()||"Section";
+        const bd=document.createElement("div");bd.className="subbody";
+        d.appendChild(sm);d.appendChild(bd);
+        ct.insertBefore(d,k);bd.appendChild(k);body=bd;
+      }else if(body){body.appendChild(k)}
+    });
+  });}
 function paintDoc(){
   const f=curDoc;if(!f)return;const el=$("dContent");if(!el)return;
   curDScope="d:"+f.id;
@@ -596,7 +677,8 @@ function paintDoc(){
     hlApply(el,curDScope);
     return}
   el.contentEditable="false";
-  el.innerHTML=buildGrouped(f);
+  el.innerHTML=buildLessonView(f);
+  nestRed(el);
   hlApply(el,curDScope);
   if(f.id==="d-notebook"||f.id==="mind")el.querySelectorAll(".qa details").forEach(d=>d.open=true);
 }
@@ -608,8 +690,8 @@ function renderDoc(f){
   const grouped=f.sections.some(s=>s.grp);
   $("dToc").innerHTML=grouped?"":(f.sections.length>3?f.sections.map((s,k)=>s.h?`<a href="#s-${slug(f.id)}" data-sec="${k}">${esc(s.h)}</a>`:"").join(""):"");
   $("dBody").innerHTML=`<details class="notesbox"${st.docNotes[f.id]?" open":""}><summary>✎ My notes${st.docNotes[f.id]?` <span class="mute" style="font-weight:400;font-size:13px">· you have notes</span>`:""}</summary><div class="lessonbody"><div class="mute" style="font-size:13px;margin-bottom:6px">Your own notes for this page — saved automatically to your account.</div><textarea class="docnotes" data-dn="${esc(f.id)}" placeholder="Type your notes here…">${esc(st.docNotes[f.id]||"")}</textarea></div></details>`
-    +`<div class="docsearch"><input id="docSearch" type="search" placeholder="Search this page…" aria-label="Search this page"></div><div id="dContent"></div>`;
-  paintDoc();
+    +`<div class="docsearch"><input id="docSearch" type="search" placeholder="Search this page…" aria-label="Search this page"></div><button class="navtog" id="navTog">☰ Lessons</button><div class="dsplit" id="dSplit"><nav id="dNav"></nav><div id="dContent"></div></div>`;
+  curLesson=0;applyNav();paintDoc();renderNav(f);
 }
 function show(v){["vQuizzes","vStudy","vQuiz","vDoc"].forEach(x=>$(x).hidden=x!==v);$("navQ").setAttribute("aria-current",v==="vQuizzes"||v==="vQuiz"?"page":"false");$("navS").setAttribute("aria-current",v==="vStudy"||v==="vDoc"?"page":"false")}
 function route(){
