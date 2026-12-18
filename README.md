@@ -1,4 +1,4 @@
-# PMP Prep Portal — standalone (Firebase) 
+# PMP Prep Portal — standalone (Firebase)  
 
 A self-contained study portal with Google sign-in. All of a user's data (quiz
 progress, in-place edits, highlights, exam date, uploads) is stored in their own
