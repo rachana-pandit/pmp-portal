@@ -208,6 +208,13 @@ mark.uhl{background:light-dark(#ffe9a8,#7a5c12);color:inherit;border-radius:3px;
 mark.uhl:hover{background:light-dark(#ffd166,#9c7616);text-decoration:line-through;text-decoration-color:rgba(160,80,80,.7)}
 .hlbtn{position:fixed;z-index:9999;background:#1a1a1a;color:#fff;border:1px solid #000;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .hlbtn:hover{background:#333}
+.hlbtn{display:flex;gap:4px;align-items:center;padding:5px 7px}
+.hlbtn button{background:transparent;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:13px;font-weight:600;cursor:pointer}
+.hlbtn button:hover{background:#3a3a3a}
+.hlsep{width:1px;height:16px;background:#555}
+.hldot{width:17px;height:17px;border-radius:50%;padding:0!important;border:1px solid rgba(255,255,255,.35)!important}
+.hlnone{background:transparent;position:relative}
+.hlnone::after{content:"";position:absolute;inset:3px;border-top:2px solid #bbb;transform:rotate(-45deg)}
 #dContent img.userimg{max-width:100%;height:auto;display:block;margin:10px 0;border-radius:8px;border:1px solid var(--line)}
 .bankrow{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45}
 .bankrow .l{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:6px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13px}
@@ -234,7 +241,12 @@ mark.uhl:hover{background:light-dark(#ffd166,#9c7616);text-decoration:line-throu
 <style>
 .doc{max-width:900px}
 .doc h2{font-size:clamp(24px,3.4vw,34px);margin:10px 0 6px;overflow-wrap:anywhere}
-.doc h3{font-size:21px;margin:28px 0 10px;padding-top:0}
+.doc h3{font-size:var(--hsz,21px);margin:28px 0 10px;padding-top:0}
+.secblk{position:relative}
+.draghandle{position:absolute;right:2px;top:4px;cursor:grab;opacity:.3;font-size:15px;line-height:1;user-select:none;touch-action:none;color:var(--mute);padding:4px 6px;border-radius:6px;z-index:2}
+.secblk:hover .draghandle{opacity:.85;background:var(--card)}
+.secblk.dragging{opacity:.45}
+.dropph{height:4px;background:var(--accent,#2b8cc4);border-radius:3px;margin:8px 0}
 .doc p.body{white-space:pre-wrap;margin:0;font-size:16px}
 .doc ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
@@ -306,7 +318,7 @@ const $=id=>document.getElementById(id);
 const L=n=>String.fromCharCode(65+n);
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-");
 const GROUPS=["Mock tests","Simulation mocks (Visakh)","Domain questions","Agile & hard questions"];
-let quizzes=[],files=[],practiceLinks=[],loaded=false,st={ans:{},pos:{},examDate:"",qlog:{},runs:{},runSig:{},tnotes:{},whyEdit:{},hideFlag:{},docNotes:{},docHtml:{},hl:{},secNotes:{},secEdits:{}},stRef=null;
+let quizzes=[],files=[],practiceLinks=[],loaded=false,st={ans:{},pos:{},examDate:"",qlog:{},runs:{},runSig:{},tnotes:{},whyEdit:{},hideFlag:{},docNotes:{},docHtml:{},hl:{},secNotes:{},secEdits:{},secOrder:{},hSize:0},stRef=null;
 let baseQuizzes=[],baseFiles=[],uploadsArr=[],uploadsRef=null,dbRef=null,uidRef=null;
 function upQuiz(u){const qs=(u.payload.questions||[]).map((q,i)=>{const o={id:u.id+"-"+(i+1),n:i+1,stem:q.stem,options:q.options||[],answer:Array.isArray(q.answer)?q.answer:q.answer,why:q.why||""};if(Array.isArray(q.answer))o.multi=q.answer.length;return o});
   return {id:"up-"+u.id,name:u.payload.name||u.name,group:"Your uploads",origin:"Uploaded by you",url:"",count:qs.length,questions:qs,summary:u.payload.summary||("Added from "+u.name),uploaded:true}}
@@ -342,13 +354,32 @@ function selScope(sel){
   if(el.closest("#qzBody")&&curQScope)return curQScope;
   if(el.closest("#dContent")&&curDScope)return curDScope;
   return null;}
+const HLCOLS=[["#e5484d","red"],["#2b8cc4","blue"],["#2f9e68","green"],["#d9822b","orange"],["#8b5cf6","purple"]];
+function wrapSel(css){
+  const sel=window.getSelection();if(!sel||!sel.rangeCount)return;
+  const r=sel.getRangeAt(0);if(r.collapsed)return;
+  const n=r.commonAncestorContainer;const el=(n.nodeType===1?n:n.parentNode);
+  const se=el&&el.closest&&el.closest(".secedit");if(!se)return;
+  const sp=document.createElement("span");sp.setAttribute("style",css);
+  try{sp.appendChild(r.extractContents());r.insertNode(sp)}catch(_){return}
+  sel.removeAllRanges();saveSecEdit(se);}
 function updateHlBtn(){
-  if(!hlBtn){hlBtn=document.createElement("button");hlBtn.className="hlbtn";hlBtn.textContent="🖍 Highlight";hlBtn.hidden=true;document.body.appendChild(hlBtn);
-    hlBtn.addEventListener("mousedown",e=>e.preventDefault());hlBtn.addEventListener("click",addHl);}
+  if(!hlBtn){hlBtn=document.createElement("div");hlBtn.className="hlbtn";hlBtn.hidden=true;
+    hlBtn.innerHTML='<button data-hla>\u{1f58d} Highlight</button><span class="hlsep"></span>'
+      +'<button data-hlf="-" title="Smaller">A\u2212</button><button data-hlf="+" title="Bigger">A+</button>'
+      +'<span class="hlsep"></span>'+HLCOLS.map(c=>`<button class="hldot" data-hlc="${c[0]}" title="${c[1]}" style="background:${c[0]}"></button>`).join("")
+      +'<button data-hlc="" title="Default colour" class="hldot hlnone"></button>';
+    document.body.appendChild(hlBtn);
+    hlBtn.addEventListener("mousedown",e=>e.preventDefault());
+    hlBtn.addEventListener("click",e=>{
+      const b=e.target.closest("button");if(!b)return;
+      if(b.hasAttribute("data-hla"))return addHl();
+      if(b.hasAttribute("data-hlf"))return wrapSel("font-size:"+(b.dataset.hlf==="+"?"1.3em":"0.8em"));
+      if(b.hasAttribute("data-hlc"))return wrapSel(b.dataset.hlc?("color:"+b.dataset.hlc):"color:inherit");});}
   const sel=window.getSelection();const txt=sel&&sel.toString().replace(/\s+/g," ").trim();const scope=sel?selScope(sel):null;
   if(!txt||txt.length<2||!scope){hlBtn.hidden=true;return}
   const r=sel.getRangeAt(0).getBoundingClientRect();
-  hlBtn.style.top=Math.max(6,r.top-40)+"px";hlBtn.style.left=Math.min(window.innerWidth-120,Math.max(8,r.left))+"px";
+  hlBtn.style.top=Math.max(6,r.top-40)+"px";hlBtn.style.left=Math.min(window.innerWidth-300,Math.max(8,r.left))+"px";
   hlBtn.dataset.scope=scope;hlBtn.dataset.txt=txt;hlBtn.hidden=false;}
 function cleanDocHtml(){const el=$("dContent");if(!el)return"";const c=el.cloneNode(true);
   c.querySelectorAll("mark.uhl").forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));return c.innerHTML}
@@ -498,14 +529,62 @@ function secHtml(s,k,readonly){let b="";
   return head+b}
 function secText(s){const p=[s.h||"",s.body||""];if(s.head)p.push(s.head.join(" "));(s.rows||[]).forEach(r=>{if(typeof r==="string")p.push(r);else if(Array.isArray(r))p.push(r.join(" "));else if(r&&r.label)p.push(r.label)});return p.join(" ")}
 const markHits=(html,q)=>{if(!q)return html;const eq=esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return html.replace(new RegExp(eq,"gi"),m=>`<mark>${m}</mark>`)};
+function applyHSize(){document.documentElement.style.setProperty("--hsz",(st.hSize||21)+"px")}
+function blkHtml(s,k){return `<div class="secblk" data-ok="${secKey(s)}"><span class="draghandle" title="Drag to move this box">\u283f</span>${secHtml(s,k)}</div>`}
+function applyOrder(list){
+  const ord=(curDoc&&st.secOrder&&st.secOrder[curDoc.id])||null;if(!ord||!ord.length)return list;
+  const pos={};ord.forEach((kk,i)=>{if(pos[kk]===undefined)pos[kk]=i});
+  return list.map((it,i)=>{const p=pos[secKey(it[0])];return [it,(p===undefined?1e6+i:p),i]})
+             .sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);}
 function buildGrouped(f){
-  if(!f.sections.some(s=>s.grp))return f.sections.map((s,k)=>secHtml(s,k)).join("");
-  let html="",open=false;
+  if(!f.sections.some(s=>s.grp))return applyOrder(f.sections.map((s,k)=>[s,k])).map(x=>blkHtml(x[0],x[1])).join("");
+  let html="",open=false,buf=[];
+  const flush=()=>{if(buf.length){html+=applyOrder(buf).map(x=>blkHtml(x[0],x[1])).join("");buf=[]}};
   f.sections.forEach((s,k)=>{
-    if(s.grp){if(open)html+="</div></details>";html+=`<details class="lesson" id="lsn${k}"><summary>${esc(s.h)}</summary><div class="lessonbody">`+(s.body?`<p class="body">${esc(s.body)}</p>`:"");open=true}
-    else html+=secHtml(s,k)});
+    if(s.grp){flush();if(open)html+="</div></details>";html+=`<details class="lesson" id="lsn${k}"><summary>${esc(s.h)}</summary><div class="lessonbody">`+(s.body?`<p class="body">${esc(s.body)}</p>`:"");open=true}
+    else buf.push([s,k])});
+  flush();
   if(open)html+="</div></details>";
   return html}
+// ---- drag a box up or down (pointer events, so it works on touch too) ----
+let _dEl=null,_dCt=null,_dPh=null;
+function saveOrder(){
+  if(!curDoc)return;const c=$("dContent");if(!c)return;
+  st.secOrder[curDoc.id]=[...c.querySelectorAll(".secblk")].map(b=>b.dataset.ok);
+  noteSave();}
+document.addEventListener("pointerdown",e=>{
+  const h=e.target&&e.target.closest&&e.target.closest(".draghandle");if(!h)return;
+  e.preventDefault();
+  _dEl=h.closest(".secblk");if(!_dEl)return;_dCt=_dEl.parentNode;
+  _dEl.classList.add("dragging");
+  _dPh=document.createElement("div");_dPh.className="dropph";
+  _dCt.insertBefore(_dPh,_dEl.nextSibling);
+  try{h.setPointerCapture(e.pointerId)}catch(_){}});
+function _dMove(e){
+  if(!_dEl)return;e.preventDefault();
+  let before=null;
+  for(const c of _dCt.children){
+    if(c===_dEl||c===_dPh||!c.classList.contains("secblk"))continue;
+    const r=c.getBoundingClientRect();
+    if(e.clientY<r.top+r.height/2){before=c;break}}
+  _dCt.insertBefore(_dPh,before);}
+function _dEnd(){
+  if(!_dEl)return;
+  _dCt.insertBefore(_dEl,_dPh);_dPh.remove();
+  _dEl.classList.remove("dragging");
+  saveOrder();_dEl=null;_dCt=null;_dPh=null;}
+window.addEventListener("pointermove",_dMove,true);
+window.addEventListener("mousemove",_dMove,true);
+window.addEventListener("touchmove",e=>{if(_dEl&&e.touches[0])_dMove({clientY:e.touches[0].clientY,preventDefault:()=>e.preventDefault()})},{capture:true,passive:false});
+window.addEventListener("pointerup",_dEnd,true);
+window.addEventListener("mouseup",_dEnd,true);
+window.addEventListener("touchend",_dEnd,true);
+window.addEventListener("pointercancel",_dEnd,true);
+document.addEventListener("click",e=>{
+  const b=e.target&&e.target.closest&&e.target.closest("[data-hs]");if(!b)return;
+  const cur=st.hSize||21;
+  st.hSize=Math.max(14,Math.min(36,cur+(b.dataset.hs==="+"?2:-2)));
+  applyHSize();noteSave();});
 function paintDoc(){
   const f=curDoc;if(!f)return;const el=$("dContent");if(!el)return;
   curDScope="d:"+f.id;
@@ -525,7 +604,7 @@ function renderDoc(f){
   curDoc=f;docQuery="";
   $("dTitle").textContent=f.name;$("dSum").textContent=f.summary;
   $("dOpen").innerHTML=(/^https:\/\//.test(f.url||"")?`<a href="${esc(f.url)}" target="_blank" rel="noopener">Open original ↗</a> <span class="mute">· ${esc(f.origin)}</span>`:`<span class="mute">${esc(f.origin)}</span>`)
-    +` <span class="mute" style="font-size:12px">· Click any text and edit it directly — changes save to your account and stay put even when lessons are updated or new ones added.${(curDoc&&st.secEdits[f.id]&&Object.keys(st.secEdits[f.id]).length)?` · <button class="linkb" data-resetsec>undo my edits on this page</button>`:""}</span>`;
+    +` <span class="mute" style="font-size:12px">· Click any text and edit it directly. Drag the ⠿ handle to move a box. Heading size <button class="linkb" data-hs="-">A−</button> <button class="linkb" data-hs="+">A+</button>${(curDoc&&st.secEdits[f.id]&&Object.keys(st.secEdits[f.id]).length)?` · <button class="linkb" data-resetsec>undo my edits on this page</button>`:""}</span>`;
   const grouped=f.sections.some(s=>s.grp);
   $("dToc").innerHTML=grouped?"":(f.sections.length>3?f.sections.map((s,k)=>s.h?`<a href="#s-${slug(f.id)}" data-sec="${k}">${esc(s.h)}</a>`:"").join(""):"");
   $("dBody").innerHTML=`<details class="notesbox"${st.docNotes[f.id]?" open":""}><summary>✎ My notes${st.docNotes[f.id]?` <span class="mute" style="font-weight:400;font-size:13px">· you have notes</span>`:""}</summary><div class="lessonbody"><div class="mute" style="font-size:13px;margin-bottom:6px">Your own notes for this page — saved automatically to your account.</div><textarea class="docnotes" data-dn="${esc(f.id)}" placeholder="Type your notes here…">${esc(st.docNotes[f.id]||"")}</textarea></div></details>`
@@ -684,7 +763,7 @@ fetch("library.json?v=1797613730",{cache:"no-cache"}).then(r=>r.json()).then(d=>
   if(!uid){$("saveNote").textContent="Sign in to save your answers and exam date.";return}
   dbRef=db;uidRef=uid;
   stRef=db.doc("data/users/"+uid+"/state");
-  try{const s=await stRef.get();if(s.exists){const d=JSON.parse(JSON.stringify(s.data()));st={...d,ans:d.ans||{},pos:d.pos||{},examDate:d.examDate||"",qlog:d.qlog||{},runs:d.runs||{},runSig:d.runSig||{},tnotes:d.tnotes||{},whyEdit:d.whyEdit||{},hideFlag:d.hideFlag||{},docNotes:d.docNotes||{},docHtml:d.docHtml||{},hl:d.hl||{},secNotes:d.secNotes||{},secEdits:d.secEdits||{}};countdown();if(loaded){qz=null;route()}}}catch(e){}
+  try{const s=await stRef.get();if(s.exists){const d=JSON.parse(JSON.stringify(s.data()));st={...d,ans:d.ans||{},pos:d.pos||{},examDate:d.examDate||"",qlog:d.qlog||{},runs:d.runs||{},runSig:d.runSig||{},tnotes:d.tnotes||{},whyEdit:d.whyEdit||{},hideFlag:d.hideFlag||{},docNotes:d.docNotes||{},docHtml:d.docHtml||{},hl:d.hl||{},secNotes:d.secNotes||{},secEdits:d.secEdits||{},secOrder:d.secOrder||{},hSize:d.hSize||0};applyHSize();countdown();if(loaded){qz=null;route()}}}catch(e){}
   uploadsRef=db.collection("data/users/"+uid+"/lists/uploads");
   try{uploadsRef.onSnapshot(snap=>{uploadsArr=snap.docs.map(d=>({id:d.id,...JSON.parse(JSON.stringify(d.data()))})).sort((a,b)=>(a.created||0)-(b.created||0));mergeUploads()},()=>{})}catch(e){}
 })();
