@@ -101,6 +101,7 @@ a{color:inherit}.mute{color:var(--mute)}
 @keyframes sp{to{transform:rotate(360deg)}}
 .upx{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;padding:0 4px;line-height:1}
 .upx:hover{color:#d0021b}
+.secedit hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .secedit{outline:none;border-radius:8px;padding:2px 8px;margin:0 -8px;transition:box-shadow .12s,background .12s}
 .secedit:hover{box-shadow:inset 0 0 0 1px var(--line)}
 .secedit:focus,.secedit:focus-within{box-shadow:inset 0 0 0 2px var(--accent,#2b8cc4);background:color-mix(in srgb,var(--accent,#2b8cc4) 4%,transparent)}
@@ -589,6 +590,20 @@ document.addEventListener("input",e=>{if(!qz)return;const ta=e.target;if(!ta.mat
 function stripMarks(el){const c=el.cloneNode(true);c.querySelectorAll("mark.uhl").forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));return c.innerHTML}
 function saveSecEdit(se){if(!curDoc)return;const sk=se.dataset.sk;const html=stripMarks(se);(st.secEdits[curDoc.id]||(st.secEdits[curDoc.id]={}));const empty=html.replace(/<br\s*\/?>|&nbsp;|\s/gi,"")==="";if(empty)delete st.secEdits[curDoc.id][sk];else st.secEdits[curDoc.id][sk]=html;noteSave()}
 document.addEventListener("input",e=>{const se=e.target&&e.target.closest&&e.target.closest(".secedit");if(se){saveSecEdit(se)}});
+// type --- then Enter inside an editable section to drop in a divider line
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"||e.shiftKey)return;
+  const se=e.target&&e.target.closest&&e.target.closest(".secedit");if(!se)return;
+  const sel=window.getSelection();if(!sel||!sel.rangeCount)return;
+  const node=sel.focusNode;if(!node||node.nodeType!==3)return;
+  const txt=node.nodeValue||"";
+  const m=/(^|\n)\s*(-{3,}|\u2014{2,})\s*$/.exec(txt.slice(0,sel.focusOffset));
+  if(!m)return;
+  e.preventDefault();
+  node.nodeValue=txt.slice(0,sel.focusOffset-m[0].length+m[1].length)+txt.slice(sel.focusOffset);
+  try{document.execCommand("insertHorizontalRule")}catch(_){}
+  saveSecEdit(se);
+});
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="docSearch"){docQuery=e.target.value;paintDoc()}});
 document.addEventListener("input",e=>{const ta=e.target;if(ta&&ta.dataset&&ta.dataset.dn!==undefined){st.docNotes[ta.dataset.dn]=ta.value;noteSave()}});
 // ---- paste / drop an image anywhere on a study page ----
@@ -655,7 +670,7 @@ document.addEventListener("click",e=>{
 window.addEventListener("hashchange",route);
 
 countdown();
-fetch("library.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{baseQuizzes=d.quizzes||[];baseFiles=d.files||[];quizzes=[...baseQuizzes];files=[...baseFiles];practiceLinks=d.practiceLinks||[];loaded=true;mergeUploads();route()})
+fetch("library.json?v=1797613730",{cache:"no-cache"}).then(r=>r.json()).then(d=>{baseQuizzes=d.quizzes||[];baseFiles=d.files||[];quizzes=[...baseQuizzes];files=[...baseFiles];practiceLinks=d.practiceLinks||[];loaded=true;mergeUploads();route()})
  .catch(()=>{$("qShelf").innerHTML=`<div class="empty">Couldn't load your files. Reload the page to try again.</div>`});
 (async()=>{
   const db=await claude.use("db");
