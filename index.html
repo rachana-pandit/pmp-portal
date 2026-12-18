@@ -231,6 +231,11 @@ mark.uhl:hover{background:light-dark(#ffd166,#9c7616);text-decoration:line-throu
 .subsec>summary::before{content:"\25b8";display:inline-block;margin-right:8px;transition:transform .15s}
 .subsec[open]>summary::before{transform:rotate(90deg)}
 .subbody{padding:0 14px 12px}
+.subsec>summary{display:flex;align-items:center;gap:10px}
+.subttl{flex:1}
+.subreset{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:7px;padding:2px 8px;font-size:14px;cursor:pointer;flex:0 0 auto}
+.subreset:hover{color:var(--ink);background:var(--card)}
+
 .subbody .secblk:first-child h3{display:none}
 
 .hlbtn .hldot{flex:0 0 auto;align-self:center}
@@ -380,6 +385,15 @@ function selScope(sel){
   if(el.closest("#dContent")&&curDScope)return curDScope;
   return null;}
 const HLCOLS=[["#e5484d","red"],["#2b8cc4","blue"],["#2f9e68","green"],["#d9822b","orange"],["#8b5cf6","purple"]];
+document.addEventListener("click",e=>{
+  const b=e.target&&e.target.closest&&e.target.closest(".subreset");if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  const d=b.closest(".subsec");if(!d)return;
+  const blk=d.querySelector(".secblk");if(!blk)return;
+  const h=blk.querySelector("h3"),se=blk.querySelector(".secedit");
+  if(h)[...h.querySelectorAll("span[style]")].forEach(sp=>{const p=sp.parentNode;if(!p)return;while(sp.firstChild)p.insertBefore(sp.firstChild,sp);p.removeChild(sp)});
+  if(se)saveSecEdit(se);
+  paintDoc();if(curDoc)renderNav(curDoc);},true);
 function clearFmt(){
   const sel=window.getSelection();if(!sel||!sel.rangeCount)return;
   const r=sel.getRangeAt(0);if(r.collapsed)return;
@@ -672,7 +686,7 @@ function nestRed(root){
       const red=h&&h.querySelector('span[style*="e5484d"],span[style*="E5484D"]');
       if(red){
         const d=document.createElement("details");d.className="subsec";
-        const sm=document.createElement("summary");sm.textContent=(h.textContent||"").trim()||"Section";
+        const sm=document.createElement("summary");sm.innerHTML=`<span class="subttl"></span><button class="subreset" title="Make this a normal heading again">\u21ba</button>`;sm.querySelector(".subttl").textContent=(h.textContent||"").trim()||"Section";
         const bd=document.createElement("div");bd.className="subbody";
         d.appendChild(sm);d.appendChild(bd);
         ct.insertBefore(d,k);bd.appendChild(k);body=bd;
