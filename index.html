@@ -233,7 +233,7 @@ mark.uhl:hover{background:light-dark(#ffd166,#9c7616);text-decoration:line-throu
 <style>
 .doc{max-width:900px}
 .doc h2{font-size:clamp(24px,3.4vw,34px);margin:10px 0 6px;overflow-wrap:anywhere}
-.doc h3{font-size:21px;margin:30px 0 10px;padding-top:14px;border-top:2px solid var(--ink)}
+.doc h3{font-size:21px;margin:28px 0 10px;padding-top:0}
 .doc p.body{white-space:pre-wrap;margin:0;font-size:16px}
 .doc ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
@@ -490,7 +490,10 @@ function secHtml(s,k,readonly){let b="";
   else if(s.kind==="html")b=s.html||"";
   else b=`<p class="body">${esc(s.body)}</p>`;
   const head=(s.h?`<h3 id="sec${k}">${esc(s.h)}</h3>`:`<div id="sec${k}" style="height:10px"></div>`);
-  if(s.kind!=="qa"&&s.kind!=="links"){const sk=secKey(s);const ov=(curDoc&&st.secEdits[curDoc.id]||{})[sk];const body=(ov!=null)?ov:b;return head+(readonly?body:`<div class="secedit" data-sk="${sk}" contenteditable="true">${body}</div>`)}
+  if(s.kind!=="qa"&&s.kind!=="links"){const sk=secKey(s);const ov=(curDoc&&st.secEdits[curDoc.id]||{})[sk];
+    // older saves held the body only; newer ones hold the heading too
+    const inner=(ov!=null)?(/<h3/i.test(ov)?ov:head+ov):head+b;
+    return readonly?inner:`<div class="secedit" data-sk="${sk}" contenteditable="true">${inner}</div>`}
   return head+b}
 function secText(s){const p=[s.h||"",s.body||""];if(s.head)p.push(s.head.join(" "));(s.rows||[]).forEach(r=>{if(typeof r==="string")p.push(r);else if(Array.isArray(r))p.push(r.join(" "));else if(r&&r.label)p.push(r.label)});return p.join(" ")}
 const markHits=(html,q)=>{if(!q)return html;const eq=esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return html.replace(new RegExp(eq,"gi"),m=>`<mark>${m}</mark>`)};
