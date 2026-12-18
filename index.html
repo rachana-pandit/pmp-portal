@@ -655,7 +655,7 @@ document.addEventListener("click",e=>{
 window.addEventListener("hashchange",route);
 
 countdown();
-fetch("library.json").then(r=>r.json()).then(d=>{baseQuizzes=d.quizzes||[];baseFiles=d.files||[];quizzes=[...baseQuizzes];files=[...baseFiles];practiceLinks=d.practiceLinks||[];loaded=true;mergeUploads();route()})
+fetch("library.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{baseQuizzes=d.quizzes||[];baseFiles=d.files||[];quizzes=[...baseQuizzes];files=[...baseFiles];practiceLinks=d.practiceLinks||[];loaded=true;mergeUploads();route()})
  .catch(()=>{$("qShelf").innerHTML=`<div class="empty">Couldn't load your files. Reload the page to try again.</div>`});
 (async()=>{
   const db=await claude.use("db");
