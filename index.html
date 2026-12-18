@@ -222,6 +222,7 @@ mark.uhl:hover{background:light-dark(#ffd166,#9c7616);text-decoration:line-throu
 .navitem.on{background:var(--card);color:var(--ink);border-color:var(--line)}
 .lsnTitle{font-size:clamp(20px,2.6vw,27px);margin:0 0 6px}
 
+.navtog[hidden]{display:none!important}
 .navtog{display:inline-block;margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:600 14px/1 inherit;color:var(--ink);cursor:pointer}
 .dsplit.navoff{grid-template-columns:1fr}
 
@@ -640,7 +641,8 @@ document.addEventListener("click",e=>{
   st.hSize=Math.max(14,Math.min(36,cur+(b.dataset.hs==="+"?2:-2)));
   applyHSize();noteSave();});
 let curLesson=0;
-function lessonList(f){const out=[];f.sections.forEach((s,k)=>{if(s.grp)out.push([s,k])});return out}
+const SIDEBAR_PAGE="staragile";
+function lessonList(f){if(!f||f.id!==SIDEBAR_PAGE)return [];const out=[];f.sections.forEach((s,k)=>{if(s.grp)out.push([s,k])});return out}
 function buildLessonView(f){
   const ls=lessonList(f);
   if(!ls.length)return applyOrder(f.sections.map((s,k)=>[s,k])).map(x=>blkHtml(x[0],x[1])).join("");
@@ -652,6 +654,9 @@ function buildLessonView(f){
 function navOpen(){return st.navOpen===undefined?(window.innerWidth>600):!!st.navOpen}
 function applyNav(){
   const n=$("dNav"),sp=$("dSplit"),t=$("navTog");if(!sp)return;
+  const has=curDoc&&curDoc.id===SIDEBAR_PAGE;
+  if(t)t.hidden=!has;
+  if(!has){if(n)n.hidden=true;sp.classList.add("navoff");return}
   const on=navOpen();
   if(n)n.hidden=!on;
   sp.classList.toggle("navoff",!on);
@@ -706,7 +711,7 @@ function paintDoc(){
     hlApply(el,curDScope);
     return}
   el.contentEditable="false";
-  el.innerHTML=buildLessonView(f);
+  el.innerHTML=(f.id===SIDEBAR_PAGE)?buildLessonView(f):buildGrouped(f);
   nestRed(el);
   hlApply(el,curDScope);
   if(f.id==="d-notebook"||f.id==="mind")el.querySelectorAll(".qa details").forEach(d=>d.open=true);
