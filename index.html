@@ -590,19 +590,24 @@ document.addEventListener("input",e=>{if(!qz)return;const ta=e.target;if(!ta.mat
 function stripMarks(el){const c=el.cloneNode(true);c.querySelectorAll("mark.uhl").forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));return c.innerHTML}
 function saveSecEdit(se){if(!curDoc)return;const sk=se.dataset.sk;const html=stripMarks(se);(st.secEdits[curDoc.id]||(st.secEdits[curDoc.id]={}));const empty=html.replace(/<br\s*\/?>|&nbsp;|\s/gi,"")==="";if(empty)delete st.secEdits[curDoc.id][sk];else st.secEdits[curDoc.id][sk]=html;noteSave()}
 document.addEventListener("input",e=>{const se=e.target&&e.target.closest&&e.target.closest(".secedit");if(se){saveSecEdit(se)}});
-// type --- then Enter inside an editable section to drop in a divider line
+// divider: Ctrl/Cmd+Shift+D, or type 2+ of - _ * \u2013 \u2014 on their own and press Enter
+function insertRule(se){
+  try{document.execCommand("insertHorizontalRule")}catch(_){ }
+  saveSecEdit(se);
+}
 document.addEventListener("keydown",e=>{
-  if(e.key!=="Enter"||e.shiftKey)return;
   const se=e.target&&e.target.closest&&e.target.closest(".secedit");if(!se)return;
+  if(e.key&&e.key.toLowerCase()==="d"&&e.shiftKey&&(e.metaKey||e.ctrlKey)){e.preventDefault();insertRule(se);return}
+  if(e.key!=="Enter"||e.shiftKey)return;
   const sel=window.getSelection();if(!sel||!sel.rangeCount)return;
   const node=sel.focusNode;if(!node||node.nodeType!==3)return;
-  const txt=node.nodeValue||"";
-  const m=/(^|\n)\s*(-{3,}|\u2014{2,})\s*$/.exec(txt.slice(0,sel.focusOffset));
+  const before=(node.nodeValue||"").slice(0,sel.focusOffset);
+  const m=/(?:^|\n)[ \t]*([-_*\u2013\u2014]{2,})[ \t]*$/.exec(before);
   if(!m)return;
   e.preventDefault();
-  node.nodeValue=txt.slice(0,sel.focusOffset-m[0].length+m[1].length)+txt.slice(sel.focusOffset);
-  try{document.execCommand("insertHorizontalRule")}catch(_){}
-  saveSecEdit(se);
+  const cut=m[0].replace(/^\n/,"").length;
+  node.nodeValue=before.slice(0,before.length-cut)+(node.nodeValue||"").slice(sel.focusOffset);
+  insertRule(se);
 });
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="docSearch"){docQuery=e.target.value;paintDoc()}});
 document.addEventListener("input",e=>{const ta=e.target;if(ta&&ta.dataset&&ta.dataset.dn!==undefined){st.docNotes[ta.dataset.dn]=ta.value;noteSave()}});
