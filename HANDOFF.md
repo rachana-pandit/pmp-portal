@@ -9,13 +9,13 @@ Everything Claude needs to keep building is either in this zip or in the GitHub 
 
 A personal PMP exam-prep study portal for Rachana. Two parts:
 
-- **Practice questions** — 33 quizzes, ~1,900 questions, scored, with explanations,
+- **Practice questions** — 33 quizzes, 2,020 questions, scored, with explanations,
   per-question notes, flagging, and "contradiction" warnings where a source's answer
   key looked wrong.
 - **Study files** — 8 study pages built from her course material (StarAgile class
   notes, a shared Google Doc repository, EVM notes, case studies, a formula cheat sheet).
 
-It is a **single self-contained `index.html`** (~76 KB) plus a `library.json` data file
+It is a **single self-contained `index.html`** (~67 KB) plus a `library.json` data file
 and some images. No framework, no build step for the app itself.
 
 ## 2. Where it lives
@@ -116,29 +116,39 @@ Section shapes: `p` → `body`; `defs` → `rows: [[term, definition]]`;
 `olist` → `rows: [string]`; `table` → `head: []`, `rows: [[]]`;
 `qa` → collapsible Q&A; `links` → list of links; `html` → raw HTML.
 
-## 6. Build pipeline (in `build/`)
+## 6. Build pipeline (in `pmp-build/`)
 
-`library.json` is **generated**, not hand-edited.
+`library.json` is **generated**, not hand-edited. The full pipeline ships as its own
+folder, `pmp-build/`, with a README. It has been verified to regenerate the live
+`library.json` byte for byte.
 
-- **`restructure.py`** — the authoritative generator. Reads `items.json` plus a lot of
-  inline module definitions and writes `library.json`.
-  ```
-  python3 -I restructure.py items.json library.json
-  ```
-- **`newquiz.py`** — parses uploaded StarAgile-style `.xlsx` quiz files.
-  Handles: answer sheet on a separate tab (found by name containing "answer",
-  else the last sheet), header-row detection, and answer-key-only files
-  (format `"N. X"`) where no explanations exist.
-- **`newquiz_data.json`** — parsed questions baked to JSON so `restructure.py`
-  can rebuild without the original `.xlsx` files. **This is why you don't need the
-  source spreadsheets to regenerate the library.**
-- **`items.json`** — the large source corpus for the study pages.
+```bash
+cd pmp-build
+python3 -I build/restructure.py items.json library.json
+```
 
-To add a new quiz: parse the xlsx → add to `newquiz_data.json` → register it in the
+Paths resolve relative to that folder (override with `PMP_ROOT`). `openpyxl` is the
+only third-party dependency.
+
+- **`build/restructure.py`** — the generator. Start here. It pulls in ~15 sibling
+  modules (`ace_q`, `crack_q`, `shift_q`, `sheet2_q`–`sheet4_q`, `mt1p5_q`, `contra`,
+  `fix180`, `matches`, `acs`, `ocrfix`, `theory`, …) and data from `mocks/`, `m180/`,
+  `drive/` — all included.
+- **`build/newquiz.py`** — parses StarAgile-style `.xlsx` quiz files. Handles a
+  separate answer tab (found by name containing "answer", else the last sheet),
+  header-row detection, and answer-key-only files (`"N. X"` format) with no
+  explanations.
+- **`build/newquiz_data.json`** — every quiz already parsed, so the original
+  spreadsheets are not needed to rebuild.
+
+To add a new quiz: parse the xlsx → append to `newquiz_data.json` → register it in the
 quiz spec list in `restructure.py` → regenerate → replace `library.json` in the repo.
 
-Image-bearing questions: trimmed PNGs go in `mq9/` and are attached via `q.imgs`
+Image-bearing questions: trimmed PNGs go in `mq9/` and attach via `q.imgs`
 (see `_M9IMGS` in `restructure.py` for the pattern).
+
+Note: `python3 -I` keeps the script's folder off `sys.path`; `restructure.py` re-adds
+it itself, so `-I` is safe.
 
 ## 7. Other app features worth knowing
 
@@ -184,11 +194,10 @@ app/                exactly what's in the GitHub repo (the live site)
   manifest.webmanifest, sw.js, icon-*.png
   mq9/, img180/     question images
   .github/workflows/firebase-deploy.yml
-build/
-  restructure.py    library generator
-  newquiz.py        xlsx quiz parser
-  newquiz_data.json parsed questions (no xlsx needed)
-  items.json        study-page source corpus
+pmp-build/           complete, runnable build pipeline (see its README.md)
+  items.json, pmiqa.json
+  build/             restructure.py + all helper modules + parsed quiz data
+  mocks/, m180/, drive/   source data
 ```
 
 ## 11. Known rough edges

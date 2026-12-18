@@ -1,7 +1,21 @@
 {
   "hosting": {
     "public": ".",
-    "ignore": ["firebase.json", ".firebaserc", "**/.*", "**/node_modules/**", "firestore.rules", "README.md", "setup/**", ".github/**", "build/**", "HANDOFF.md"]
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.*",
+      "**/node_modules/**",
+      "firestore.rules",
+      "README.md",
+      "setup/**",
+      ".github/**",
+      "build/**",
+      "HANDOFF.md",
+      "pmp-build/**"
+    ]
   },
-  "firestore": { "rules": "firestore.rules" }
+  "firestore": {
+    "rules": "firestore.rules"
+  }
 }

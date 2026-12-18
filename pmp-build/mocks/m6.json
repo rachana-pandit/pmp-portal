@@ -1,0 +1,971 @@
+[
+{
+"page": 1,
+"n": 1,
+"stem": "Mé6Q1 A project manager implemented an approved change to manage a component failure. One month after the implemented change, the PM learns that the change did not work and it may cause more issues.\nWhat should the project manager do to prevent this from happening again?",
+"options": [
+"Revisit or change existing assumptions in the assumption log.",
+"Follow up to verify that the change is performing as expected.",
+"Update the risk matrix after assessing any new risks.",
+"Update the lessons learned register with the component failure."
+],
+"ans_text": "Follow up to verify that the change is performing as expected.",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 2,
+"n": 2,
+"stem": "The Project Manager hears that a possible new law will take effect in the next two weeks. This could cause a delay to the project and increase its budget.\nThis was unexpected and PM is not sure it will really take effect.\nWhat should the project manager do in this situation?",
+"options": [
+"Start implementing the necessary step to ensure the project will be in compliance.",
+"Schedule a meeting with the sponsor to discuss solutions to this.",
+"Get more information through informal methods.",
+"Update the risk in the risk register with this new information."
+],
+"ans_text": "Update the risk in the risk register with this new information.",
+"answer": [
+3
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 3,
+"n": 3,
+"stem": "Mé6Q3 During a sprint, the team encounters issues that may cause a delay in the completion of the sprint. Another team within the project needs the sprint to be completed on time in order to meet their schedule. The team that prioritize the iteration backlog didn't account for the other team.\nWhat can the Project Manager do to fix this problem?",
+"options": [
+"Hire external help to complete the work sooner.",
+"Ask team members to finish their work and then engage in a retrospective after completion of the sprint.",
+"Have the product owner reprioritize the iteration backlog for value and account for relationships between teams",
+"Have the project team work harder to complete on time."
+],
+"ans_text": "Have the product owner reprioritize the iteration backlog for value and account for relationships between teams",
+"answer": [
+2
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 4,
+"n": 4,
+"stem": "The project manager is working on a pharmaceutical hybrid project and he is concerned that the team will fail to meet certain health regulations.\nWhat should the project manager do in order to ensure compliance is met?",
+"options": [
+"Inspect deliverables on a consistent basis to check for compliance",
+"Conduct retrospective sessions with the team",
+"Ensure acceptance criteria are well documented",
+"Manually review all deliverables to ensure compliance"
+],
+"ans_text": "Inspect deliverables on a consistent basis to check for compliance",
+"answer": [
+0
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 5,
+"n": 5,
+"stem": "Mé6Q5 An organization has just implemented its first agile project. The product owner is concerned that risks will not be managed correctly and could cause issues on the project.\nWhat should the project manager do to address these concerns with the product owner?",
+"options": [
+"Inform the product owner since scope and time is fixed, there is less risk",
+"Implement a risk register for the entire project that will be updated throughout the project",
+"Inform the product owner that risk is managed through many agile ceremonies and meetings",
+"Ensure there is adequate contingency built into the project budget"
+],
+"ans_text": "Inform the product owner that risk is managed through many agile ceremonies and meetings",
+"answer": [
+2
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 6,
+"n": 6,
+"stem": "A new hybrid technology project requires a highly skilled team member who lives overseas and needs 4 months to complete the international move.\nWhat should the Project Manager do in this situation?",
+"options": [
+"Find anewskilled team member.",
+"Finish all the work except that of the skilled member.",
+"Delay the project by 4 months.",
+"Request that the resource work remotely."
+],
+"ans_text": "Request that the resource work remotely.",
+"answer": [
+3
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 7,
+"n": 7,
+"stem": "A vendor is late with a project deliverable due to internal staff changes. There is a small buffer in the budget for cost overruns.\nWhat is the first thing a Project Manager should do to mitigate this issue?",
+"options": [
+"Look into alternative vendors that can assist with project deliverables.",
+"Report the vendor to the organization's legal department.",
+"Update the project budget after first accepting the cost overrun.",
+"Hire anew vendor to replace the current vendor."
+],
+"ans_text": "Look into alternative vendors that can assist with project deliverables.",
+"answer": [
+0
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 8,
+"n": 8,
+"stem": "During the daily standup meetings, team members discuss the amount of rework they have to do because the workload is too much.\nHow should the Project Manager respond to this concern?",
+"options": [
+"Reduce the work in the product backlog.",
+"Request that team members implement time boxing.",
+"Request that the product owner reduces the work in the product backlog.",
+"Have the team use a Kanban board."
+],
+"ans_text": "Request that team members implement time boxing.",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 9,
+"n": 9,
+"stem": "A Project Manager has recently started to use agile methodologies in his projects. The project manager hears that some team members feel like other members are missing key skills and this might lead to a delay in work.\nHow should the project manager handle this situation?",
+"options": [
+"Implement the use of Kanban.",
+"Add cross-functional resources.",
+"Hire an external vendor to complete complex work.",
+"Have the sponsor add more resources to the project with the right skills."
+],
+"ans_text": "Add cross-functional resources.",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 10,
+"n": 10,
+"stem": "The project manager is having a major issue with the customer on a project. The customer wants the deliverables to be done two months earlier. The project manager has decided this is not possible, but the customer is insistent.\nWhat should the project manager do? (Choose 2) (J a. Inform the customer how this will impact other project objectives () b. Meet with the project team to discuss what are the possibilities of completing the deliverables two months earlier () c. Inform the customer of your disagreement and continue as planned () d. Continue the project as planned and finish it on time (J e. Ask the project sponsor for additional funding to complete the project two months earlier",
+"options": [],
+"ans_text": null,
+"answer": null,
+"score": 0,
+"why": "",
+"reveal_missing": true
+},
+{
+"page": 11,
+"n": 11,
+"stem": "An organization has moved to agile methods. A new project has completed about 50% of the work and the customers are complaining that the project is not delivering any value to them.\nWhat should the project manager do to ensure the project delivering value?",
+"options": [
+"Inform the project team they will need to prioritize the product backlog based on the value then complete the most valuable work first",
+"Reprioritize the work yourself and tell the team what work to do first",
+"Coach the product owner to prioritize the product backlog based on the value",
+"Informed the customer's project will deliver value later in the project cycle"
+],
+"ans_text": "Coach the product owner to prioritize the product backlog based on the value",
+"answer": [
+2
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 12,
+"n": 12,
+"stem": "The project manager has just been informed by a senior team member that the project cannot proceed due to a work package that the team is having difficulties with.\nWhat should the project manager do to help the team? (Choose 2)\n\n() a. Work with the team to identify the main cause\n\n(1) b. Add this to the risk register\n\n() c. Brainstorm potential solutions with the team\n\n(} d. Implement change requests to increase the project schedule\n\n(J e. Informed the project sponsor and seek guidance",
+"options": [],
+"ans_text": null,
+"answer": null,
+"score": 0,
+"why": "",
+"reveal_missing": true
+},
+{
+"page": 13,
+"n": 13,
+"stem": "A team misinterpreted one feature functionality that was documented by the customers.\nDuring the current iteration, the functionality has not gotten done yet due to other work.\nWhat should the project manager do next?",
+"options": [
+"Since functionality was approved, initiate a change request.",
+"Schedule a meeting to discuss and brainstorm the functionality with the project team and how to implement it soon.",
+"Escalate the issue to the project sponsor for a rapid solution.",
+"Continue with the current iteration and then add the functionality later in the project."
+],
+"ans_text": "Schedule a meeting to discuss and brainstorm the functionality with the project team and how to implement it soon.",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 14,
+"n": 14,
+"stem": "Some agile approaches have recently been added to an infrastructure company's predictive processes. Most of the agile processes and methods are not being followed by the team. The Project Manager is worried about the method they are using to estimate the amount of work to do.\nWhat should the Project Manager do?",
+"options": [
+"Instruct the team on what work needs to be done when.",
+"Have the sponsor estimate the story points for all the features.",
+"Provide training to the team, so the team can estimate using story points.",
+"Use burndown charts to evaluate team estimating."
+],
+"ans_text": "Provide training to the team, so the team can estimate using story points.",
+"answer": [
+2
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 15,
+"n": 15,
+"stem": "There is a conflict between three team members and one member from the vendor team. The issue is escalated to the Project Manager.\nWhat is the first thing the Project Manager should do?",
+"options": [
+"Have the vendor meet with you in person to discuss the issue.",
+"Terminate the vendor.",
+"Call the vendor on the phone to discuss the issue.",
+"Send an email to the vendor to discuss the issue."
+],
+"ans_text": "Have the vendor meet with you in person to discuss the issue.",
+"answer": [
+0
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 16,
+"n": 16,
+"stem": "A customer requires the configuration of a component for the project to move on to the next phase. After checking, the project manager notices that the configuration might be done late in the project.\nWhich action should the Project Manager perform?",
+"options": [
+"Start configuring the component right away.",
+"Modify the project schedule to account for the delay configuration.",
+"Update the risk register to document the risk and develop a plan to complete the configuration.",
+"Revise the risk register, and discuss it at the next project status meeting."
+],
+"ans_text": "Update the risk register to document the risk and develop a plan to complete the configuration.",
+"answer": [
+2
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 17,
+"n": 17,
+"stem": "A project manager has taken over an agile project from her previous manager. The project manager notices that most of the customers do not attend the sprint review meetings. This has led to a few issues with the value delivery of the project.\nWhat should the project manager do in this situation?",
+"options": [
+"Continue the project, but inform the customer's issues may arise later",
+"Ask the team to reschedule the sprint review meetings to better match the customer schedule © c._ Inform the customers it is mandatory to attend © d. Meet with the customers and mentored them on the values of these meetings"
+],
+"ans_text": "Research the privacy requirements for the project, then give the sponsor/customers a recommendation.",
+"answer": [
+0
+],
+"score": 0.47,
+"why": ""
+},
+{
+"page": 18,
+"n": 18,
+"stem": "The project manager creates the project management plan with the team. One team member is refusing to participate as he feels the project will be a burden on the company.\nWhat should the project manager do in this situation?",
+"options": [
+"Inform the project sponsor of this team member and asked for a replacement",
+"Meet with the team member to understand why he feels this way and how the issue can be solved",
+"Ask other team members to resolve the issue with this particular member",
+"Remove the team member and replace him with someone that is willing to participate"
+],
+"ans_text": "Meet with the team member to understand why he feels this way and how the issue can be solved",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 19,
+"n": 19,
+"stem": "A team member has informed the project manager that he needs to leave right away due to a family issue. In response, the project team postponed some tasks. The result is that a few activities are now happening at the same time.\nWhat is the first thing that the Project Manager should do?",
+"options": [
+"Identify suitable responses for the newly introduced risks.",
+"Revise the risk register and update the issue log.",
+"Evaluate the new risks with the team and update the risk register",
+"Mitigate risks by relapsing to the original schedule."
+],
+"ans_text": "Evaluate the new risks with the team and update the risk register",
+"answer": [
+2
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 20,
+"n": 20,
+"stem": "There are three deliverables in the project manager's IT transformation project:\nDeliverable 1 has a strict schedule. Deliverables 2 & 3 need quickly changing requirements during development.\nWhich lifecycle model should be used to meet the project's requirements?",
+"options": [
+"Select a hybrid project model, where Deliverable 1 is positioned as a single waterfall method embedded in an overall agile project.",
+"Select a fully agile project model.",
+"Select a waterfall project model for deliverables.",
+"Select a hybrid project model, where Deliverable 1 is positioned as a single agile sprint embedded in an overall waterfall project."
+],
+"ans_text": "Select a hybrid project model, where Deliverable 1 is positioned as a single waterfall method embedded in an overall agile project.",
+"answer": [
+0
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 21,
+"n": 21,
+"stem": "A new Project Manager realized the project's daily standup meetings take over 3 hours on most days because the team spends time discussing only a specific set of issues every day.\nWhat should the project manager do in this situation?",
+"options": [
+"_ Invite the product owners to the standup sessions in order to resolve the issues quickly.",
+"Explain to team members that long discussions are okay as long as they find a solution.",
+"Hire an external team member to fix this issue to keep the meeting short.",
+"Tell the team members that they should shorten the standup meetings and improve on finding solutions."
+],
+"ans_text": "Tell the team members that they should shorten the standup meetings and improve on finding solutions.",
+"answer": [
+3
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 22,
+"n": 22,
+"stem": "A customer is not happy with the finished deliverable. They claim it was produced wrong and didn't function as expected. The agile development team delivered the product several sprints early.\nWhat should the project manager do to prevent this from happening again?",
+"options": [
+"Ensure the customer attends the sprint review meetings.",
+"Required sign-off for each sprint.",
+"Conduct more testing with the team.",
+"Have the team select the features that were included in the sprints."
+],
+"ans_text": "Ensure the customer attends the",
+"answer": [
+0
+],
+"score": 0.73,
+"why": ""
+},
+{
+"page": 23,
+"n": 23,
+"stem": "The organization wants to move to an agile approach.\nWhat principles should the organization start following to accomplish this goal? (Choose 2) (J a. Design a digital communication system.\n() b. Implement a change control process () c. Have management directly communicate with the project team (J d. Allow the team to choose what order the work should get done.\n(J e. Start using a product backlog that is ordered by the product owner.",
+"options": [],
+"ans_text": null,
+"answer": null,
+"score": 0,
+"why": "",
+"reveal_missing": true
+},
+{
+"page": 24,
+"n": 24,
+"stem": "A hybrid project team members are worried that a new member does not seem appropriate for a complex task.\nWhat should the project manager do in this situation?",
+"options": [
+"Meet with the new member to assess their skills.",
+"Contact the sponsor to reassign the new resource to a different project.",
+"Ask the team members to list what skills are lacking by the new member.",
+"Contact the project sponsor to discuss these issues and ask for a solution"
+],
+"ans_text": "Meet with the new member to assess their skills.",
+"answer": [
+0
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 25,
+"n": 25,
+"stem": "A project manager is working in an environment where schedule and scope are fixed. The team is skilled at a specific task. The organization is about to enter a new market that would require a whole new set of skills.\n\nWhat should the project manager do in this situation?",
+"options": [
+"Upgrade the existing team members' skills.",
+"Add new resources with the required skills.",
+"Hire a third-party vendor with the needed skills.",
+"Stop the project until HR can provide the correct resource."
+],
+"ans_text": "Add new resources with the required skills.",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 26,
+"n": 26,
+"stem": "An agile project team has realized that the customer doesn't have much trust in them in order to create a deliverable that delivers value. The sprint is almost done. The team has tried to interact with the customer but has failed.\nWhen should the team brainstorm ideas on how to get the trust of the customer?",
+"options": [
+"Immediately after the sprint starts.",
+"During the next retrospective meeting.",
+"During the sprint planning meeting.",
+"At the start of the first sprint"
+],
+"ans_text": "During the next retrospective meeting.",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 27,
+"n": 27,
+"stem": "A project management plan has a schedule baseline of 2 years. After the project completes 8 months, a senior stakeholder requested the project to be completed by month 15.\nWhat should the project manager do in this situation?",
+"options": [
+"Condense the schedule to 15 months by removing unneeded components.",
+"Request the project team to work late and faster to complete the work, then reward them.",
+"Meet with the stakeholders and project team members to discuss how the work can be completed quickly than plan to remove requirements that were not needed.",
+"Meet with project team members to discuss what sections of the project are not needed."
+],
+"ans_text": "Meet with the stakeholders and project team members to discuss how the work can be completed quickly than plan to remove requirements that were not needed.",
+"answer": [
+2
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 28,
+"n": 28,
+"stem": "During an agile iteration, you realize the order of the work would not be able to get done since a few tasks depend on tasks that will be done later.\nHow should the Project Manager resolve this issue?",
+"options": [
+"Add anew team to complete the depended work.",
+"Meet with the product owner to reprioritize the iteration backlog and inform him of why",
+"Tell the team to continue working and you will implement a solution once the issue happens.",
+"Meet with the team and ask them to reprioritize the product backlog."
+],
+"ans_text": "Meet with the product owner to reprioritize the iteration backlog and inform him of",
+"answer": [
+1
+],
+"score": 0.98,
+"why": ""
+},
+{
+"page": 29,
+"n": 29,
+"stem": "A project has completed a phase that was done using a traditional approach. Now the next phase will use agile. Unfortunately, there are team members who have not had suitable agile training.\nHow should the Project Manager handle the lack of agile training?",
+"options": [
+"Create an e-learning video course for key team members.",
+"Identify and implement cost-effective, agile training for the team members.",
+"Check if the project's contingency reserve can cover agile training for all team members. O d._ Include agile training for these team members in the project scope statement."
+],
+"ans_text": "Identify and implement cost- effective, agile training for the team members.",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 30,
+"n": 30,
+"stem": "An agile project manager believes that a delay in developing the feature was due to a lack of a specific skill that was needed by the agile team.\nHow could the Project Manager prevent this situation in the future?",
+"options": [
+"Have specialized training for the team throughout the project.",
+"Have the project sponsor work with the team members to assign training for specific skills.",
+"Have team members train each other on skills other may be lacking. O d._ Identify required strengths, and then train the team based on those strengths."
+],
+"ans_text": "Identify required strengths, and then train the team based on those strengths.",
+"answer": [
+2
+],
+"score": 0.68,
+"why": ""
+},
+{
+"page": 31,
+"n": 31,
+"stem": "A project's team is small and has worked together before on other projects. A team member informs the project manager that a newly added member is not behaving well and is insulting other members.\nWhat should the project manager do in this situation?",
+"options": [
+"Schedule a team meeting and create the team charter.",
+"Review stakeholder engagement plan.",
+"Have the team meet and discuss this issue.",
+"Remove the new member."
+],
+"ans_text": "Schedule a team meeting and create the team charter.",
+"answer": [
+0
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 32,
+"n": 32,
+"stem": "During a highly regulated project, a customer has requested a change that appears to not meet the legal requirements.\nWhat should be the first step in the Project Manager's response?",
+"options": [
+"Reject the change.",
+"Send the change to the change control board for approval. © c._ Inform the customer the change is outside the scope of the project. O d. Meet with the organization's legal department to gain more of an understanding of the law."
+],
+"ans_text": "Meet with the organization's legal department to gain more of an understanding of the law.",
+"answer": [
+1
+],
+"score": 0.57,
+"why": ""
+},
+{
+"page": 33,
+"n": 33,
+"stem": "At a status meeting, a team member says the method of development will only lead to the failure of the deliverable. The other team members don't feel this way.\nWhat steps should the Project Manager take?",
+"options": [
+"Update the risk register to document this risk, then continue the meeting.",
+"Acknowledge the team member's concern, then after the meeting, meet privately meet with the team member to fully understand more about this potential issue.",
+"Inform the team member this potential issue should be raised outside of the meeting.",
+"Ask if the team wants to use the time to discuss this potential issue."
+],
+"ans_text": "Acknowledge the team member's concern, then after the meeting, meet privately meet with the team member to fully understand more about this potential issue.",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 34,
+"n": 34,
+"stem": "During a meeting, a Project Manager learns that the project must be done 4 months earlier than planned. The project will need at least 2 more members to finish this quickly.\nWhat is the first thing the Project Manager should do?",
+"options": [
+"Notify the project sponsor that this may not be possible.",
+"Check with the functional manager to see if there are any available resources to hire.",
+"Inform the PMO of this and ask for resources.",
+"Contact a vendor to hire outside resources to complete the work."
+],
+"ans_text": "Meet with the product owner to identify the minimum viable product.",
+"answer": [
+1
+],
+"score": 0.54,
+"why": ""
+},
+{
+"page": 35,
+"n": 35,
+"stem": "A project manager has been assigned a new agile project. After the assignments, he found out that he would need to leave the project for six weeks. He would only spend two weeks with the team at the beginning.\nHow can the Project Manager develop the new project team over the next two weeks?",
+"options": [
+"Managed team using frequent emails.",
+"Assign one member to serve as the project manager while gone.",
+"Have the team determine the best way to communicate by themselves.",
+"Help the team create a team charter that will encourage team unity."
+],
+"ans_text": "Help the team create a team charter that will encourage team unity.",
+"answer": [
+3
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 36,
+"n": 36,
+"stem": "A project team was informed of a new privacy requirement from the company's legal department. This privacy requirement could impact all major baselines of the project. They learn this right after the project charter is authorized.\nHow should the Project Manager handle this situation?",
+"options": [
+"Add the privacy requirement to the project scope statement.",
+"Wait until the project executes and then approach the sponsor for scope change to include the privacy requirement.",
+"Add the privacy requirement to the risk register and have the sponsor come up with a response.",
+"Research the privacy requirements for the project, then give the sponsor/customers a recommendation."
+],
+"ans_text": "Research the privacy requirements for the project, then give the sponsor/customers a recommendation.",
+"answer": [
+3
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 37,
+"n": 37,
+"stem": "The Project Manager schedules a sprint review and learns that a few customers do not approve of how a feature has been made.\nWhat should the Project Manager do first in order to address this issue?",
+"options": [
+"Ask the stakeholders what about the feature is made incorrect.",
+"Have the team members fix it right away.",
+"Determine the impact of this failed feature on the product backlog.",
+"Ask the project sponsor to approve of the feature so the project can continue."
+],
+"ans_text": "Ask the stakeholders what about",
+"answer": [
+0
+],
+"score": 0.67,
+"why": ""
+},
+{
+"page": 38,
+"n": 38,
+"stem": "A junior team member on an agile project is asked to move to another project during the middle of a sprint. The team believes this may cause an issue, but the project manager thinks it may not since the team member was not doing any critical work.\nWhat should the project manager do in this situation?",
+"options": [
+"Discuss the conflict with the project sponsor.",
+"Replace the junior member with a member who has the same skills.",
+"Acknowledge the teams' concerns and also analyze the impact on the project.",
+"Use coaching tools to make the project team understand your decision"
+],
+"ans_text": "Acknowledge the teams' concerns and also analyze the impact on the project.",
+"answer": [
+2
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 39,
+"n": 39,
+"stem": "The project manager has recently been assigned a project that is almost completed. The project manager notices that most of the customers don't feel that the project has delivered any value to them.\nWhat should the previous project manager do to prevent this?",
+"options": [
+"Perform risk assessment early and continuous throughout the project",
+"Conduct more thorough testing with the customers",
+"Have the customer accept each deliverable upon completion",
+"Have more stakeholder engagement throughout the project"
+],
+"ans_text": "Have more stakeholder engagement throughout the project",
+"answer": [
+3
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 40,
+"n": 40,
+"stem": "A project has completed 30% of the work when the project manager notices that the team is having issues communicating and finishing the rest of the work.\nWhat should the project manager do to ensure the team is functioning well?",
+"options": [
+"Have a meeting with the team and the sponsor to discuss the root cause of this issue",
+"Coach and mentor the team on effective communication and problem solving methods",
+"Review the project management plan with the team to ensure they fully understand the objectives of the project O d._ Individually assess team members and remove members that are causing issues"
+],
+"ans_text": "Coach and mentor the team on effective communication and problem solving methods",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 41,
+"n": 41,
+"stem": "A Project Manager is managing an agile project that is on a strict timeline. The Project Manager is informed by a few stakeholders that they are worried the project will deliver the features too late.\nWhat can the project manager do to speed up the delivery of the features?",
+"options": [
+"Remove features from the product backlog.",
+"Explain to stakeholders the schedule will need to be readjusted.",
+"Meet with the product owner to identify the minimum viable product.",
+"Informed the stakeholders, you will consistently monitor the project using a variety of agile tools."
+],
+"ans_text": "Meet with the product owner to identify the minimum viable product.",
+"answer": [
+2
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 42,
+"n": 42,
+"stem": "The project sponsor informs the project manager during the planning stage that the available resources are insufficient to meet the objectives of the project. The Project Manager believes that the sponsor is correct.\nHow should the Project Manager handle this situation?",
+"options": [
+"Have the sponsor provide more resources.",
+"Participate in negotiations for more resources.",
+"Have the sponsor speak with the PMO for more resources.",
+"Review the project charter to determine if this is actually true."
+],
+"ans_text": "Participate in negotiations for",
+"answer": [
+1
+],
+"score": 0.81,
+"why": ""
+},
+{
+"page": 43,
+"n": 43,
+"stem": "A Project Manager is informed by another team member that one team member seems unhappy while working. The member is very slow to complete the work. The team member feels that he is not in the correct position.\nWhat should the Project Manager do?",
+"options": [
+"Meet with the team member to discuss where they can contribute, based on their strong points.",
+"Meet this member on a daily basis to assess the member's skills.",
+"Research and enroll the member into classes on skills they lack.",
+"Meet with the team member to ensure the member is in the correct position."
+],
+"ans_text": "Meet with the new member to assess their skills.",
+"answer": [
+1
+],
+"score": 0.66,
+"why": ""
+},
+{
+"page": 44,
+"n": 44,
+"stem": "A product owner complains that a function developed by the agile team does not seem to work as per the original design. .\nWhat should the project manager do in this situation?",
+"options": [
+"Ask the quality assurance department to inspect the work.",
+"Invite the product owner to the next sprint review meeting to discuss their concerns.",
+"Ask the product owner to sit in on the next retrospectives.",
+"Ask the team to include the product owner in the daily standups."
+],
+"ans_text": "Invite the product owner to the next sprint review meeting to discuss their",
+"answer": [
+1
+],
+"score": 0.94,
+"why": ""
+},
+{
+"page": 45,
+"n": 45,
+"stem": "A customer would like to add functionality to an ongoing project. The Project Manager finds that the cost for the addition would not impact the budget. The functionality would increase the overall quality of the product.\nWhat should the Project Manager do next?",
+"options": [
+"Move forward, using the project's management reserve to add the requested functionality.",
+"Add the functionality to the project plan.",
+"Inform the customer to get approval from the sponsor before moving forward.",
+"Submit a change request and then evaluate the impact on the project."
+],
+"ans_text": "Submit a change request and then evaluate the impact on the project.",
+"answer": [
+3
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 46,
+"n": 46,
+"stem": "A customer requests a technical change on a major deliverable. The Project Manager researched and finds this change is extremely complex.\nWhat should the Project Manager do with the customer's request?",
+"options": [
+"Have the team research how to implement the change and what its effects would be on the project.",
+"Work with team members to implement the new change.",
+"Research the methods of implementation and have the customer approved the change.",
+"Determine why this customer wants this change."
+],
+"ans_text": "Have the team research how to implement the change and what its effects would be on the project.",
+"answer": [
+0
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 47,
+"n": 47,
+"stem": "A company is having a hard time defining the scope of a new project due to the technical complexity of the deliverable. The stakeholders are not sure what the final output should look like.\nHow should the project manager accomplish the scope?",
+"options": [
+"Hire an external vendor to create the scope.",
+"Implement a traditional approach in a large contingency reserve. © c._ Inform the customers to take all time needed to create the scope. © d. Implement an agile approach to build the product in iterations."
+],
+"ans_text": "Implement an agile approach to build the product in iterations.",
+"answer": [
+1
+],
+"score": 0.48,
+"why": ""
+},
+{
+"page": 48,
+"n": 48,
+"stem": "After five sprints, variations have occurred to the project schedule. This has occurred because the features being made by the project team are not aligning with the customer's expectations. The Project Manager wants to suggest a new method in the next sprint to avoid possible delays.\nWhat should the Project Manager do first?",
+"options": [
+"Meet with the product owner to discuss a potential fix.",
+"Have the product owner prioritize the product backlog, then implement solutions identified during the last retrospective.",
+"Have the customers send in a detailed explanation of what they're want in each feature.",
+"Meet with the team and have them explain why the features are not aligning."
+],
+"ans_text": "Have the product owner prioritize the product backlog, then implement solutions identified during the last retrospective.",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 49,
+"n": 49,
+"stem": "The project sponsor has informed the project manager that risk assessment is not necessary for the current project since the organization has completed this project many times before. The sponsor claims this can help the complete project sooner.\nWhat should the project manager do in this situation?",
+"options": [
+"Ask the PMO if the risk is truly needed on the project",
+"Ask the sponsor to share the risk register of the previous project",
+"Skip the risks assessment and continue the planning process",
+"Complete the risk assessment as planned and inform the sponsor risk changes per project"
+],
+"ans_text": "Complete the risk assessment as planned and inform the sponsor risk changes per project",
+"answer": [
+3
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 50,
+"n": 50,
+"stem": "The project manager has been assigned to an ongoing project to create a new medical device. Due to compliance with the countries laws, the team doesn't feel safe building the product. They feel the product will not pass the required audits.\nWhat should the project manager do in this situation?",
+"options": [
+"Research and budget for the correct training for the team to understand this compliance",
+"Recruit team members that are familiar with this particular compliance",
+"Meet with the team to gather their inputs on how to meet the compliance",
+"Contract a SME to guide the project"
+],
+"ans_text": "Research and budget for the correct training for the team to understand this compliance",
+"answer": [
+0
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 51,
+"n": 51,
+"stem": "A Project Manager needs to ensure that all security requirements are covered during a software mitigation project being executed. The project will be moving a large amount of private data from one system to another.\nDue to government regulations, a breach of this data could lead to severe consequences. How should the project manager ensure compliance?",
+"options": [
+"Hire an outside security consultant to develop a security plan.",
+"Inform the project team of the security requirements and have them implement a method to ensure compliance.",
+"Have the quality assurance team check for security breaches.",
+"Work with the project team to implement the security requirements and regularly check to ensure the implementation."
+],
+"ans_text": "Work with the project team to implement the security requirements and regularly check to ensure the implementation.",
+"answer": [
+3
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 52,
+"n": 52,
+"stem": "Several activities are behind schedule because a project team member has fallen sick and has been out for the past week. This impacts the critical path. What should the project manager do in this situation?",
+"options": [
+"Allow the project to continue and, when the member return, have him work overtime to complete the missed work.",
+"Work with the PMO to replace this resource.",
+"Meet with the team to discuss this situation and work with them to identify a solution.",
+"Ask the team if they can work overtime to complete the work."
+],
+"ans_text": "Meet with the team to discuss this situation and work with them to identify a solution.",
+"answer": [
+2
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 53,
+"n": 53,
+"stem": "The contractor has completed a portion of a major deliverable for the project. The procurement department has informed the project manager the vendor was paid for this work.\nThe contractor has informed the project manager the payment made was not for the completed work and needs more money.\nWhat should the project manager do next?",
+"options": [
+"Conduct a procurement audit",
+"Inform the contractor to settle this dispute with the procurement department",
+"Have the contractor send you his invoices for payment",
+"Review the deliverable to ensure it was completed correctly"
+],
+"ans_text": "Conduct a procurement audit",
+"answer": [
+0
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 54,
+"n": 54,
+"stem": "A Project Manager realizes during the 2nd sprint of the project that the project management plan software is not showing updates due to a potential software error.\nWhich action should the Project Manager do?",
+"options": [
+"Update the issue log on the project to get the team involved.",
+"Assign one team member to fix the software.",
+"Stop using the software and alert the PMO.",
+"Fix this error independently by meeting with the IT department."
+],
+"ans_text": "Fix this error independently by meeting with the IT department.",
+"answer": [
+3
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 55,
+"n": 55,
+"stem": "During a meeting with the organization's management, they indicate that they will reject an iteration's deliverable.\nWhat should the Project Manager do?",
+"options": [
+"Send a request to the project sponsors, asking them to update the project charter.",
+"Work with the organization's management to create a shared approach that will address the issues of concern.",
+"Meet with the project team to add new and improved features to replace the features that were rejected.",
+"File a change request with the change control board (CCB) in order to add budget and scope to the baseline."
+],
+"ans_text": "Work with the organization's management to create a shared approach that will address the issues of concern.",
+"answer": [
+1
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 56,
+"n": 56,
+"stem": "A new member has been assigned to replace a key member who had to leave the project.\nAfter this, a stakeholder claims that the person who assigned the new member sent someone with little to no skills.\nWhat should the project manager do in this situation?",
+"options": [
+"Assess the new member's ability to communicate with the current project team.",
+"File a request with the project management office (PMO) to replace the new member.",
+"Evaluate the skills of the new member to understand how the resource can provide value to the project.",
+"Have the team trained the new member."
+],
+"ans_text": "Evaluate the skills of the new member to understand how the resource can provide value to the project.",
+"answer": [
+2
+],
+"score": 1.0,
+"why": ""
+},
+{
+"page": 57,
+"n": 57,
+"stem": "Match agile terms\n\nInspection by the customers\n\nWork the team selects to get done in the next sprint if@lifere7-ae\n\nThe project team, work to complete the task Sprint review meeting Sprint",
+"options": [],
+"ans_text": null,
+"answer": null,
+"score": 0,
+"why": "",
+"reveal_missing": true
+},
+{
+"page": 58,
+"n": 58,
+"stem": "Match the formulas to their output Negative values indicate over budget This value should be 1 and over for a project to be ahead of the schedule. I Choose...\nThis value should be 1 and over for projects under budget SPI\n\nCPI Negative values indicate behind schedule\n\ncV",
+"options": [],
+"ans_text": null,
+"answer": null,
+"score": 0,
+"why": "",
+"reveal_missing": true
+},
+{
+"page": 59,
+"n": 59,
+"stem": "Match the quality terms\n\nShows you the root causes of potential defects\n\nDistribution of numerical data. Choose...\n\nGraphical representation of the process Flowcharts I Cause-and-effect diagram",
+"options": [],
+"ans_text": null,
+"answer": null,
+"score": 0,
+"why": "",
+"reveal_missing": true
+},
+{
+"page": 60,
+"n": 60,
+"stem": "Match agile terms\n\nShow you the amount of work that remains to be done\n\nShow you what work has been done on Choose...\n\nShows how many points a team can get done in each iteration I Burndown chart Burnup chart",
+"options": [],
+"ans_text": null,
+"answer": null,
+"score": 0,
+"why": "",
+"reveal_missing": true
+}
+]
