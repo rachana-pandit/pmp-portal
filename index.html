@@ -294,6 +294,10 @@ mark.uhl:hover{background:light-dark(#ffd166,#9c7616);text-decoration:line-throu
 .draghandle{position:absolute;right:2px;top:4px;cursor:grab;opacity:.3;font-size:15px;line-height:1;user-select:none;touch-action:none;color:var(--mute);padding:4px 6px;border-radius:6px;z-index:2}
 .secblk:hover .draghandle{opacity:.85;background:var(--card)}
 .secblk.dragging{opacity:.45}
+.blkdel{position:absolute;right:30px;top:4px;background:transparent;border:0;color:var(--mute);font-size:14px;line-height:1;padding:4px 6px;border-radius:6px;cursor:pointer;opacity:0;z-index:2}
+.secblk:hover .blkdel{opacity:.65}
+.blkdel:hover{opacity:1!important;background:var(--card);color:#e5484d}
+
 .dropph{height:4px;background:var(--accent,#2b8cc4);border-radius:3px;margin:8px 0}
 .doc p.body{white-space:pre-wrap;margin:0;font-size:16px}
 .doc ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
@@ -602,13 +606,20 @@ function secHtml(s,k,readonly){let b="";
   const head=(s.h?`<h3 id="sec${k}">${esc(s.h)}</h3>`:`<div id="sec${k}" style="height:10px"></div>`);
   if(s.kind!=="qa"&&s.kind!=="links"){const sk=secKey(s);const ov=(curDoc&&st.secEdits[curDoc.id]||{})[sk];
     // older saves held the body only; newer ones hold the heading too
-    const inner=(ov!=null)?(/<h3/i.test(ov)?ov:head+ov):head+b;
+    const inner=(ov!=null)?(ov===""?"":(/<h3/i.test(ov)?ov:head+ov)):head+b;
     return readonly?inner:`<div class="secedit" data-sk="${sk}" contenteditable="true">${inner}</div>`}
   return head+b}
 function secText(s){const p=[s.h||"",s.body||""];if(s.head)p.push(s.head.join(" "));(s.rows||[]).forEach(r=>{if(typeof r==="string")p.push(r);else if(Array.isArray(r))p.push(r.join(" "));else if(r&&r.label)p.push(r.label)});return p.join(" ")}
 const markHits=(html,q)=>{if(!q)return html;const eq=esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return html.replace(new RegExp(eq,"gi"),m=>`<mark>${m}</mark>`)};
 function applyHSize(){document.documentElement.style.setProperty("--hsz",(st.hSize||21)+"px")}
-function blkHtml(s,k){return `<div class="secblk" data-ok="${secKey(s)}"><span class="draghandle" title="Drag to move this box">\u283f</span>${secHtml(s,k)}</div>`}
+function blkHtml(s,k){return `<div class="secblk" data-ok="${secKey(s)}"><span class="draghandle" title="Drag to move this box">\u283f</span><button class="blkdel" title="Delete this box">\u2715</button>${secHtml(s,k)}</div>`}
+document.addEventListener("click",e=>{
+  const b=e.target&&e.target.closest&&e.target.closest(".blkdel");if(!b||!curDoc)return;
+  e.preventDefault();e.stopPropagation();
+  const blk=b.closest(".secblk");if(!blk)return;
+  (st.secEdits[curDoc.id]||(st.secEdits[curDoc.id]={}));
+  st.secEdits[curDoc.id][blk.dataset.ok]="";noteSave();
+  paintDoc();if(curDoc)renderNav(curDoc);},true);
 function applyOrder(list){
   const ord=(curDoc&&st.secOrder&&st.secOrder[curDoc.id])||null;if(!ord||!ord.length)return list;
   const pos={};ord.forEach((kk,i)=>{if(pos[kk]===undefined)pos[kk]=i});
@@ -810,7 +821,7 @@ document.addEventListener("input",e=>{if(!qz)return;const ta=e.target;if(!ta.mat
   else if(ta.dataset.whyedit!==undefined){st.whyEdit[ta.dataset.whyedit]=ta.value;noteSave()}
   else if(ta.hasAttribute("data-tn")){st.tnotes[qz.id]=ta.value;noteSave()}});
 function stripMarks(el){const c=el.cloneNode(true);c.querySelectorAll("mark.uhl").forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));return c.innerHTML}
-function saveSecEdit(se){if(!curDoc)return;const sk=se.dataset.sk;const html=stripMarks(se);(st.secEdits[curDoc.id]||(st.secEdits[curDoc.id]={}));const empty=html.replace(/<br\s*\/?>|&nbsp;|\s/gi,"")==="";if(empty)delete st.secEdits[curDoc.id][sk];else st.secEdits[curDoc.id][sk]=html;noteSave()}
+function saveSecEdit(se){if(!curDoc)return;const sk=se.dataset.sk;const html=stripMarks(se);(st.secEdits[curDoc.id]||(st.secEdits[curDoc.id]={}));const empty=html.replace(/<br\s*\/?>|&nbsp;|\s/gi,"")==="";st.secEdits[curDoc.id][sk]=empty?"":html;noteSave()}
 document.addEventListener("input",e=>{const se=e.target&&e.target.closest&&e.target.closest(".secedit");if(se){saveSecEdit(se)}});
 // divider: Ctrl/Cmd+Shift+D, or type 2+ of - _ * \u2013 \u2014 on their own and press Enter
 function insertRule(se){
