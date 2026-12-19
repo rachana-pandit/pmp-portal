@@ -223,10 +223,13 @@ mark.uhl:hover{background:light-dark(#ffd166,#9c7616);text-decoration:line-throu
 .hlbtn:hover{background:#333}
 .hlbtn{display:flex;gap:5px;align-items:center;padding:5px 8px}
 .hlbtn[hidden]{display:none}
-.dsplit{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;align-items:start}
+.dsplit{display:grid;grid-template-columns:244px minmax(0,1fr);gap:22px;align-items:start}
+.navnum{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:2px}
+.navname{display:block;font-size:14px;line-height:1.3}
+.navitem.on .navnum{opacity:.85}
 #dNav[hidden]{display:none!important}
 #dNav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;background:var(--bg);z-index:3;padding:4px 0;isolation:isolate}
-.navitem{text-align:left;background:transparent;border:1px solid transparent;border-radius:9px;padding:8px 10px;font:600 13.5px/1.3 inherit;overflow-wrap:anywhere;color:var(--mute);cursor:pointer}
+.navitem{text-align:left;background:transparent;border:1px solid transparent;border-radius:9px;padding:8px 10px;font:600 13.5px/1.3 inherit;overflow-wrap:anywhere;padding:10px 12px;color:var(--mute);cursor:pointer}
 .navitem:hover{background:var(--card);color:var(--ink)}
 
 .navsub{text-align:left;background:transparent;border:0;border-left:3px solid #e5484d;border-radius:0;margin:2px 0 2px 12px;padding:6px 10px;font:600 13px/1.3 inherit;color:#e5484d;opacity:.85;cursor:pointer}
@@ -579,7 +582,15 @@ function renderResults(){
     <div class="row">${left?`<button data-resume>Continue — next unanswered</button>`:""}${miss.length?`<button data-missed>Retake the ${miss.length} I missed</button>`:""}<button data-restart>Restart all</button>${only?`<button data-allq>Back to the full quiz</button>`:""}</div>
     ${miss.length?`<div class="miss"><b>Missed</b>${miss.map(q=>`<button data-go="${list().indexOf(q)}"><b>Q${q.n}</b> · ${esc(q.stem.split("\n").pop().slice(0,140))}</button>`).join("")}</div>`:""}${notesHtml()}</div>`;
 }
-function secKey(s){const h=(s.h||"").trim();return "n"+hashStr(h||("b:"+(s.body||secText(s)||"").slice(0,40)))}
+let _secKeys=new WeakMap();
+function secBase(s){const h=(s.h||"").trim();return h||("b:"+(s.body||secText(s)||"").slice(0,40))}
+function buildSecKeys(f){
+  _secKeys=new WeakMap();const seen={};
+  (f.sections||[]).forEach(s=>{
+    const base=secBase(s);const n=(seen[base]=(seen[base]||0)+1);
+    // first occurrence keeps the original key, so existing edits stay attached
+    _secKeys.set(s,"n"+hashStr(n===1?base:(base+" #"+n)));});}
+function secKey(s){const k=_secKeys.get(s);return k||("n"+hashStr(secBase(s)))}
 function secHtml(s,k,readonly){let b="";
   if(s.kind==="table")b=`<div style="overflow-x:auto"><table class="stack"><thead><tr>${s.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   else if(s.kind==="olist")b=`<ol>${s.rows.map(r=>`<li>${esc(r)}</li>`).join("")}</ol>`;
@@ -681,9 +692,13 @@ function renderNav(f){
   const ls=lessonList(f);
   if(!ls.length){nav.innerHTML="";nav.hidden=true;return}
   nav.hidden=false;
-  const subs=[...document.querySelectorAll("#dContent .subsec>summary")].map(s=>(s.textContent||"").trim());
+  const subs=[...document.querySelectorAll("#dContent .subsec>summary")].map(s=>((s.querySelector(".subttl")||s).textContent||"").trim());
   nav.innerHTML=ls.map((x,i)=>{
-    let h=`<button class="navitem${i===curLesson?" on":""}" data-lsn="${i}">${esc(x[0].h)}</button>`;
+    const parts=String(x[0].h||"").split(/\s*\u2014\s*/);
+    const label=parts.length>1
+      ? `<span class="navnum">${esc(parts[0])}</span><span class="navname">${esc(parts.slice(1).join(" \u2014 "))}</span>`
+      : `<span class="navname">${esc(x[0].h)}</span>`;
+    let h=`<button class="navitem${i===curLesson?" on":""}" data-lsn="${i}">${label}</button>`;
     if(i===curLesson&&subs.length)h+=subs.map((t,j)=>`<button class="navsub" data-sub="${j}">${esc(t)}</button>`).join("");
     return h}).join("");}
 document.addEventListener("click",e=>{
@@ -729,7 +744,7 @@ function paintDoc(){
   if(f.id==="d-notebook"||f.id==="mind")el.querySelectorAll(".qa details").forEach(d=>d.open=true);
 }
 function renderDoc(f){
-  curDoc=f;docQuery="";
+  curDoc=f;docQuery="";buildSecKeys(f);
   $("dTitle").textContent=f.name;$("dSum").textContent=f.summary;
   $("dOpen").innerHTML=(/^https:\/\//.test(f.url||"")?`<a href="${esc(f.url)}" target="_blank" rel="noopener">Open original ↗</a> <span class="mute">· ${esc(f.origin)}</span>`:`<span class="mute">${esc(f.origin)}</span>`)
     +` <span class="mute" style="font-size:12px">· Click any text and edit it directly. Drag the ⠿ handle to move a box. Heading size <button class="linkb" data-hs="-">A−</button> <button class="linkb" data-hs="+">A+</button>${(curDoc&&st.secEdits[f.id]&&Object.keys(st.secEdits[f.id]).length)?` · <button class="linkb" data-resetsec>undo my edits on this page</button>`:""}</span>`;
